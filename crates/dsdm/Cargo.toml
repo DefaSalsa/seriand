@@ -1,0 +1,11 @@
+[package]
+name = "dsdm"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# Autentikasi PAM sungguhan (butuh libpam0g-dev untuk linking).
+pam = []
+
+[dependencies]
+seriand-core = { path = "../seriand-core" }
