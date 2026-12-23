@@ -1,0 +1,44 @@
+[package]
+name = "dsapps"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# Aplikasi GTK4 (butuh libgtk-4-dev). Tanpa fitur ini, bagian murni (util, term) tetap bisa dibangun dan diuji.
+ui = ["dep:gtk", "dep:cairo", "dep:libc", "dep:vt100"]
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.9", optional = true }
+cairo = { package = "cairo-rs", version = "0.20", optional = true }
+libc = { version = "0.2", optional = true }
+vt100 = { version = "0.15", optional = true }
+
+[[bin]]
+name = "ds-files"
+path = "src/bin/ds-files.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "ds-termul"
+path = "src/bin/ds-termul.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "ds-text"
+path = "src/bin/ds-text.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "ds-media"
+path = "src/bin/ds-media.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "ds-document"
+path = "src/bin/ds-document.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "ds-emoji"
+path = "src/bin/ds-emoji.rs"
+required-features = ["ui"]
