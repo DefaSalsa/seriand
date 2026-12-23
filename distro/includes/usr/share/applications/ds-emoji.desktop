@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pemilih Emoji
+Comment=Pilih emoji dan salin ke clipboard
+Exec=ds-emoji
+Icon=face-smile
+Categories=Utility;
+Keywords=emoji;smiley;
