@@ -1,0 +1,24 @@
+[package]
+name = "dsde"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# UI GTK4 (butuh libgtk-4-dev). Tanpa fitur ini, crate tetap bisa dibangun dan diuji.
+ui = ["dep:gtk"]
+# Panel/dock/menu layer-shell (butuh libcairo2-dev; tanpa crate luar).
+panel = []
+
+[dependencies]
+seriand-core = { path = "../seriand-core" }
+gtk = { package = "gtk4", version = "0.9", optional = true }
+
+[[bin]]
+name = "dsde-settings"
+path = "src/settings_ui.rs"
+required-features = ["ui"]
+
+[[bin]]
+name = "dsde-panel"
+path = "src/panel_main.rs"
+required-features = ["panel"]
