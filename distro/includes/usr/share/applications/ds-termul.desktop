@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DS Termul
+Comment=Terminal
+Exec=ds-termul
+Icon=utilities-terminal
+Categories=System;TerminalEmulator;
+X-TerminalArgExec=-e
