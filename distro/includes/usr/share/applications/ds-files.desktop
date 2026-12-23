@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DS Files
+Comment=Jelajah dan kelola berkas
+Exec=ds-files %f
+Icon=system-file-manager
+Categories=System;FileManager;
+MimeType=inode/directory;
