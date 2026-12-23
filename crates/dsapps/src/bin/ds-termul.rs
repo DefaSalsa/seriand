@@ -194,7 +194,7 @@ impl Term {
         let rows = ((h as f64 / self.ch()) as u16).max(2);
         let cur = self.parser.borrow().screen().size();
         if cur == (rows, cols) { return; }
-        self.parser.borrow_mut().set_size(rows, cols);
+        self.parser.borrow_mut().screen_mut().set_size(rows, cols);
         let ws = libc::winsize { ws_row: rows, ws_col: cols, ws_xpixel: 0, ws_ypixel: 0 };
         unsafe { libc::ioctl(self.master_fd, libc::TIOCSWINSZ, &ws); }
     }
