@@ -1,0 +1,21 @@
+[package]
+name = "dswm"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# Demo backend winit (smithay 0.7.0, versi terbaru di docs.rs saat dicek). Protokol Wayland belum ditulis.
+backend = ["smithay"]
+# Kompositor native (tahap 1: bersarang di jendela winit, klien Wayland sungguhan). Butuh libwayland-dev libxkbcommon-dev libegl1-mesa-dev libudev-dev libgbm-dev libinput-dev libseat-dev libdrm-dev.
+native = ["smithay"]
+
+# Backend DRM/KMS + libinput + libseat (TAHAP 2, DRAF): sesi nyata di TTY tanpa Wayfire. Butuh libseat-dev libinput-dev libgbm-dev libdrm-dev libudev-dev.
+drm = ["native"]
+
+# Renderer software (Part 2): pixman (CPU) + dumb buffer DRM, untuk VM tanpa 3D / GPU bermasalah / Nvidia tanpa GBM-EGL.
+# Butuh libpixman-1-dev. Bergantung pada `drm` (memakai backend DRM/libinput/libseat yang sama).
+soft = ["drm", "smithay/renderer_pixman"]
+
+[dependencies]
+seriand-core = { path = "../seriand-core" }
+smithay = { version = "0.7", optional = true }
