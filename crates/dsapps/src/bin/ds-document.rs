@@ -296,7 +296,8 @@ fn build(app: &Application) {
     // Bilah pencarian (tersembunyi sampai Ctrl+F)
     let search_entry = SearchEntry::new();
     search_entry.set_hexpand(true);
-    search_entry.set_placeholder_text(Some("Cari teks di PDF…"));
+    // Properti ini baru ada di GTK 4.10, sedangkan Debian 12 masih 4.8.
+    if search_entry.find_property("placeholder-text").is_some() { search_entry.set_property("placeholder-text", "Cari teks di PDF…"); }
     let search_count = Label::new(None);
     let b_ocr = Button::with_label("OCR");
     b_ocr.set_tooltip_text(Some("PDF ini tak punya teks: kenali teks dengan OCR (tesseract) supaya bisa dicari"));
