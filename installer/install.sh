@@ -39,12 +39,12 @@ fi
 
 # ---- 1. Paket pendukung ----
 REQUIRED="libgtk-4-1 libcairo2 libpam0g libudev1 libgbm1 libdrm2 libxkbcommon0 libegl1 libpixman-1-0 libinput10 libseat1 libwayland-server0
-  wayfire xwayland xdg-utils desktop-file-utils fontconfig adwaita-icon-theme fonts-noto-core fonts-dejavu-core fonts-noto-color-emoji
+  xwayland xdg-utils desktop-file-utils fontconfig adwaita-icon-theme fonts-noto-core fonts-dejavu-core fonts-noto-color-emoji
   fcitx5 fcitx5-modules fcitx5-frontend-gtk3 fcitx5-frontend-gtk4 poppler-utils librsvg2-common
   libgtk-4-media-gstreamer gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav
   zip unzip zstd xz-utils bzip2 gzip tar ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-ocr-ind"
 # Dicoba satu per satu, tidak fatal (nama/ketersediaan beda antar suite).
-OPTIONAL="p7zip-full 7zip wf-shell wayfire-plugins-extra kwin-x11 openbox picom tint2 xserver-xorg-core xserver-xorg-input-libinput xinit
+OPTIONAL="wayfire p7zip-full 7zip wf-shell wayfire-plugins-extra kwin-x11 openbox picom tint2 xserver-xorg-core xserver-xorg-input-libinput xinit
   fcitx5-frontend-qt5 fcitx5-frontend-qt6 foot libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers"
 if [ "$DO_DEPS" = 1 ] && [ -z "$DESTDIR" ]; then
   say "Memasang paket pendukung (apt)"
