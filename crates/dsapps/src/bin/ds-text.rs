@@ -327,8 +327,8 @@ impl Shell {
     }
 
     // ---- Explorer ----
-    fn col_str(&self, it: &TreeIter, col: i32) -> String { self.store.value(it, col).get::<String>().unwrap_or_default() }
-    fn col_dir(&self, it: &TreeIter) -> bool { self.store.value(it, COL_DIR).get::<bool>().unwrap_or(false) }
+    fn col_str(&self, it: &TreeIter, col: i32) -> String { self.store.get::<Option<String>>(it, col).unwrap_or_default() }
+    fn col_dir(&self, it: &TreeIter) -> bool { self.store.get::<bool>(it, COL_DIR) }
 
     fn open_folder(self: &Rc<Self>, dir: PathBuf) {
         let name = dir.file_name().map(|n| n.to_string_lossy().to_uppercase()).unwrap_or_else(|| "/".into());
