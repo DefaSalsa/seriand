@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DS Document
+Comment=Penampil PDF
+Exec=ds-document %f
+Icon=x-office-document
+Categories=Office;Viewer;
+MimeType=application/pdf;
