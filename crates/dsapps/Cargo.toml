@@ -8,10 +8,10 @@ edition = "2021"
 ui = ["dep:gtk", "dep:cairo", "dep:libc", "dep:vt100"]
 
 [dependencies]
-gtk = { package = "gtk4", version = "0.9", optional = true }
+gtk = { package = "gtk4", version = "0.9", features = ["v4_8"], optional = true }
 cairo = { package = "cairo-rs", version = "0.20", optional = true }
 libc = { version = "0.2", optional = true }
-vt100 = { version = "0.15", optional = true }
+vt100 = { version = "0.16", optional = true }
 
 [[bin]]
 name = "ds-files"
