@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Seriand (DSWM Wayland)
+Exec=/usr/bin/dswm
+Type=Application
