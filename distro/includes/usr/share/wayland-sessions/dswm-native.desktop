@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Seriand (DSWM native, eksperimental)
+Comment=Kompositor Rust sendiri (DRM/libinput); bila gagal, kembali ke Wayfire
+Exec=env DSWM_NATIVE=1 /usr/bin/dswm
+Type=Application
