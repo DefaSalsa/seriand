@@ -1,0 +1,16 @@
+[Default Applications]
+inode/directory=ds-files.desktop
+text/plain=ds-text.desktop
+text/markdown=ds-text.desktop
+application/pdf=ds-document.desktop
+image/png=ds-media.desktop
+image/jpeg=ds-media.desktop
+image/gif=ds-media.desktop
+image/webp=ds-media.desktop
+audio/mpeg=ds-media.desktop
+audio/flac=ds-media.desktop
+audio/ogg=ds-media.desktop
+audio/x-wav=ds-media.desktop
+video/mp4=ds-media.desktop
+video/x-matroska=ds-media.desktop
+video/webm=ds-media.desktop
