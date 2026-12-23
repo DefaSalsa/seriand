@@ -1,0 +1,92 @@
+name: Installer Zip (Debian 12-14)
+
+# Membangun Zip berisi install.sh + biner untuk Debian 12 (bookworm), 13 (trixie), 14 (forky).
+# Tiap suite dibangun di container Debian-nya sendiri (glibc/pustaka cocok), lalu diuji dengan pemasangan nyata (smoke test).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [bookworm, trixie, forky]
+    container:
+      image: debian:${{ matrix.suite }}
+    steps:
+      - name: Dependensi build
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential pkg-config curl ca-certificates git zip unzip sudo xdg-utils util-linux \
+            desktop-file-utils fontconfig libgtk-4-dev libcairo2-dev libpam0g-dev libudev-dev libgbm-dev libxkbcommon-dev libegl-dev \
+            libwayland-dev libinput-dev libseat-dev libdrm-dev libpixman-1-dev
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - uses: actions/checkout@v4
+      - name: Tes unit
+        shell: bash
+        run: . "$HOME/.cargo/env" && cargo test --workspace 2>&1 | tee test-${{ matrix.suite }}.log
+      - name: Bangun biner
+        shell: bash
+        run: . "$HOME/.cargo/env" && installer/build-release.sh "${{ matrix.suite }}"
+      - name: Rakit dan uji pemasangan (install, default, uninstall)
+        shell: bash
+        run: |
+          installer/stage.sh "ci-${{ matrix.suite }}" dist/bin dist/smoke
+          installer/smoke.sh dist/smoke/seriand-installer 2>&1 | tee smoke-${{ matrix.suite }}.log
+      - name: Simpan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.suite }}
+          path: |
+            test-${{ matrix.suite }}.log
+            smoke-${{ matrix.suite }}.log
+            dist/build-${{ matrix.suite }}.log
+      - name: Simpan biner
+        uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.suite }}
+          path: dist/bin/${{ matrix.suite }}
+
+  package:
+    needs: build
+    # Zip dirakit dari suite yang lolos; suite yang gagal dilewati (lihat log-<suite>).
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bin-*
+          path: dist/dl
+      - name: Rakit Zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME}"; [ "${GITHUB_REF_TYPE}" = tag ] || VER="0.0.0-${GITHUB_SHA::7}"
+          mkdir -p dist/bin
+          for d in dist/dl/bin-*; do mv "$d" "dist/bin/${d##*/bin-}"; done
+          ls dist/bin
+          chmod -R +x dist/bin/*/ds-* dist/bin/*/dswm dist/bin/*/dsde* 2>/dev/null || true
+          installer/stage.sh "$VER" dist/bin dist/out
+          ( cd dist/out && zip -qr "Seriand-installer-$VER.zip" seriand-installer && sha256sum "Seriand-installer-$VER.zip" > SHA256SUMS )
+          echo "ZIP=dist/out/Seriand-installer-$VER.zip" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Seriand-installer
+          path: |
+            dist/out/Seriand-installer-*.zip
+            dist/out/SHA256SUMS
+      - name: Rilis (hanya untuk tag v*)
+        if: ${{ github.ref_type == 'tag' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/out/Seriand-installer-*.zip
+            dist/out/SHA256SUMS
