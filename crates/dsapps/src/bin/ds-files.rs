@@ -425,7 +425,7 @@ fn install_css() {
 
 /// Ctrl ditekan saat melepas (= salin, bukan pindah).
 fn ctrl_held(t: &gtk::DropTarget) -> bool {
-    t.current_drop().and_then(|d| d.device()).map(|d| d.modifier_state().contains(gdk::ModifierType::CONTROL_MASK)).unwrap_or(false)
+    t.current_drop().map(|d| d.device()).map(|d| d.modifier_state().contains(gdk::ModifierType::CONTROL_MASK)).unwrap_or(false)
 }
 
 fn tool(icon: &str, tip: &str) -> Button {
