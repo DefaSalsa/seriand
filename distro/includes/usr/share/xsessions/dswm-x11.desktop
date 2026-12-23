@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Seriand (X11)
+Exec=/usr/bin/dswm --x11
+Type=Application
