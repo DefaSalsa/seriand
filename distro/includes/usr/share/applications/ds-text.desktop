@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DS Text
+Comment=Editor teks
+Exec=ds-text %f
+Icon=accessories-text-editor
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;
