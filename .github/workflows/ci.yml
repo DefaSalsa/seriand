@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  SYS_DEPS: >-
+    pkg-config libgtk-4-dev libcairo2-dev libpam0g-dev libudev-dev libgbm-dev libxkbcommon-dev
+    libegl1-mesa-dev libwayland-dev libinput-dev libseat-dev libdrm-dev libpixman-1-dev
+
+jobs:
+  # Inti Seriand: tes seluruh workspace + build UI GTK4 dan PAM.
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependensi sistem
+        run: sudo apt-get update && sudo apt-get install -y $SYS_DEPS
+      - name: Tes
+        shell: bash
+        run: cargo test --workspace 2>&1 | tee test.log
+      - name: Build (UI GTK4 + PAM)
+        shell: bash
+        run: cargo build --release --workspace --features dsde/ui,dsde/panel,dsdm/pam 2>&1 | tee build.log
+      - name: Simpan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-log
+          path: |
+            test.log
+            build.log
+      - name: Simpan biner
+        uses: actions/upload-artifact@v4
+        with:
+          name: seriand-bin
+          path: |
+            target/release/dswm
+            target/release/dsde
+            target/release/dsdm
+            target/release/dsde-settings
+
+  # Demo backend smithay (belum terverifikasi): boleh gagal, lognya selalu disimpan.
+  backend:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependensi sistem
+        run: sudo apt-get update && sudo apt-get install -y $SYS_DEPS
+      - name: Build backend smithay
+        shell: bash
+        run: |
+          cargo build -p dswm --features backend 2>&1 | tee backend.log
+          echo "=== native (tahap 1) ===" | tee -a backend.log
+          cargo build -p dswm --features native 2>&1 | tee -a backend.log
+          echo "=== drm (tahap 2) ===" | tee -a backend.log
+          cargo build -p dswm --features drm 2>&1 | tee -a backend.log
+          echo "=== soft (Part 2: renderer CPU) ===" | tee -a backend.log
+          cargo build -p dswm --features soft 2>&1 | tee -a backend.log
+          echo "=== uji unit dswm + soft ===" | tee -a backend.log
+          cargo test -p dswm --features soft 2>&1 | tee -a backend.log
+      - name: Simpan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: backend.log
