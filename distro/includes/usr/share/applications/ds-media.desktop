@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DS Media
+Comment=Pemutar musik, video, dan penampil foto
+Exec=ds-media %f
+Icon=multimedia-video-player
+Categories=AudioVideo;Player;Graphics;Viewer;
+MimeType=audio/mpeg;audio/flac;audio/ogg;audio/x-wav;video/mp4;video/x-matroska;video/webm;image/png;image/jpeg;image/gif;image/webp;
