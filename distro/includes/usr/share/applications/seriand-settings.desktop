@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Pengaturan Seriand
+Exec=/usr/bin/dsde-settings
+Icon=preferences-desktop
+Categories=Settings;
